@@ -1,2 +1,9 @@
-build/ 
-.qtcreator/ 
+build/
+.qtcreator/
+*.user
+*.user.*
+*.db
+*.log
+emails_envoyes/
+*.pdf
+*.csv

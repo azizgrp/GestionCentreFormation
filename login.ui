@@ -1,0 +1,279 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>Login</class>
+ <widget class="QDialog" name="Login">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>480</width>
+    <height>560</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Authentification - Centre de Formation</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">
+    QDialog {
+        background-color: #181825;
+        color: #cdd6f4;
+    }
+    QWidget {
+        font-family: 'Segoe UI', Arial, sans-serif;
+    }
+    QFrame#cardLogin {
+        background-color: #1e1e2e;
+        border: 1px solid #313244;
+        border-radius: 16px;
+        padding: 24px;
+    }
+    QLabel#lblTitle {
+        color: #00b894;
+        font-size: 22px;
+        font-weight: bold;
+    }
+    QLabel#lblSubtitle {
+        color: #a6adc8;
+        font-size: 13px;
+    }
+    QLabel#lblError {
+        color: #ff7675;
+        font-size: 12px;
+        font-weight: bold;
+    }
+    QLabel.fieldLabel {
+        color: #cdd6f4;
+        font-size: 13px;
+        font-weight: bold;
+    }
+    QLineEdit {
+        border: 1px solid #45475a;
+        border-radius: 8px;
+        padding: 10px 14px;
+        background-color: #11111b;
+        color: #cdd6f4;
+        font-size: 14px;
+        selection-background-color: #00b894;
+    }
+    QLineEdit:focus {
+        border: 2px solid #00b894;
+    }
+    QPushButton#btnConnexion {
+        background-color: #00b894;
+        color: #11111b;
+        border: none;
+        border-radius: 8px;
+        padding: 12px 20px;
+        font-weight: bold;
+        font-size: 14px;
+    }
+    QPushButton#btnConnexion:hover {
+        background-color: #55efc4;
+    }
+    QPushButton#btnConnexion:pressed {
+        background-color: #00897b;
+    }
+    QPushButton#btnQuitter {
+        background-color: transparent;
+        color: #a6adc8;
+        border: 1px solid #313244;
+        border-radius: 8px;
+        padding: 8px 16px;
+        font-size: 12px;
+        font-weight: bold;
+    }
+    QPushButton#btnQuitter:hover {
+        background-color: #313244;
+        color: #ff7675;
+    }
+    QCheckBox {
+        color: #a6adc8;
+        font-size: 12px;
+    }
+    QCheckBox::indicator {
+        width: 16px;
+        height: 16px;
+        border: 1px solid #45475a;
+        border-radius: 4px;
+        background: #11111b;
+    }
+    QCheckBox::indicator:checked {
+        background: #00b894;
+        border: 1px solid #00b894;
+    }
+   </string>
+  </property>
+  <layout class="QVBoxLayout" name="verticalLayoutRoot">
+   <property name="spacing">
+    <number>0</number>
+   </property>
+   <property name="leftMargin">
+    <number>30</number>
+   </property>
+   <property name="topMargin">
+    <number>30</number>
+   </property>
+   <property name="rightMargin">
+    <number>30</number>
+   </property>
+   <property name="bottomMargin">
+    <number>30</number>
+   </property>
+   <item>
+    <widget class="QFrame" name="cardLogin">
+     <property name="frameShape">
+      <enum>QFrame::StyledPanel</enum>
+     </property>
+     <property name="frameShadow">
+      <enum>QFrame::Raised</enum>
+     </property>
+     <layout class="QVBoxLayout" name="verticalLayoutCard">
+      <property name="spacing">
+       <number>16</number>
+      </property>
+      <item alignment="Qt::AlignHCenter">
+       <widget class="QLabel" name="lblIcon">
+        <property name="text">
+         <string>🎓</string>
+        </property>
+        <property name="font">
+         <font>
+          <pointsize>36</pointsize>
+         </font>
+        </property>
+       </widget>
+      </item>
+      <item alignment="Qt::AlignHCenter">
+       <widget class="QLabel" name="lblTitle">
+        <property name="text">
+         <string>CENTRE DE FORMATION</string>
+        </property>
+       </widget>
+      </item>
+      <item alignment="Qt::AlignHCenter">
+       <widget class="QLabel" name="lblSubtitle">
+        <property name="text">
+         <string>Portail d'Authentification Sécurisé</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <spacer name="verticalSpacerTop">
+        <property name="orientation">
+         <enum>Qt::Vertical</enum>
+        </property>
+        <property name="sizeHint" stdset="0">
+         <size>
+          <width>20</width>
+          <height>10</height>
+         </size>
+        </property>
+       </spacer>
+      </item>
+      <item>
+       <layout class="QVBoxLayout" name="verticalLayoutFields">
+        <property name="spacing">
+         <number>8</number>
+        </property>
+        <item>
+         <widget class="QLabel" name="lblUsernameTitle">
+          <property name="class" stdset="0">
+           <string>fieldLabel</string>
+          </property>
+          <property name="text">
+           <string>👤 Identifiant / Nom d'utilisateur</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLineEdit" name="txtUsername">
+          <property name="placeholderText">
+           <string>Entrez 'admin' ou 'esprit'</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <spacer name="spacerBetween">
+          <property name="orientation">
+           <enum>Qt::Vertical</enum>
+          </property>
+          <property name="sizeHint" stdset="0">
+           <size>
+            <width>20</width>
+            <height>6</height>
+           </size>
+          </property>
+         </spacer>
+        </item>
+        <item>
+         <widget class="QLabel" name="lblPasswordTitle">
+          <property name="class" stdset="0">
+           <string>fieldLabel</string>
+          </property>
+          <property name="text">
+           <string>🔒 Mot de passe</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLineEdit" name="txtPassword">
+          <property name="echoMode">
+           <enum>QLineEdit::Password</enum>
+          </property>
+          <property name="placeholderText">
+           <string>Entrez votre mot de passe</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <layout class="QHBoxLayout" name="horizontalLayoutPasswordOptions">
+          <item>
+           <widget class="QCheckBox" name="chkShowPassword">
+            <property name="text">
+             <string>Afficher le mot de passe</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <widget class="QLabel" name="lblError">
+          <property name="text">
+           <string/>
+          </property>
+          <property name="alignment">
+           <set>Qt::AlignCenter</set>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </item>
+      <item>
+       <widget class="QPushButton" name="btnConnexion">
+        <property name="text">
+         <string>🔑 SE CONNECTER</string>
+        </property>
+        <property name="cursor">
+         <cursorShape>PointingHandCursor</cursorShape>
+        </property>
+       </widget>
+      </item>
+      <item alignment="Qt::AlignHCenter">
+       <widget class="QPushButton" name="btnQuitter">
+        <property name="text">
+         <string>❌ Quitter</string>
+        </property>
+        <property name="cursor">
+         <cursorShape>PointingHandCursor</cursorShape>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

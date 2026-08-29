@@ -1,4 +1,6 @@
 #include "mainwindow.h"
+#include "login.h"
+#include "connection.h"
 
 #include <QApplication>
 #include <QLocale>
@@ -17,7 +19,20 @@ int main(int argc, char *argv[])
             break;
         }
     }
-    MainWindow w;
-    w.show();
-    return QApplication::exec();
+
+    // 1. Initialiser la connexion à la base de données Oracle (Source_Oracle) / SQLite
+    Connection c;
+    c.createconnect();
+
+    // 2. Afficher la fenêtre d'authentification moderne
+    Login loginDialog;
+    if (loginDialog.exec() == QDialog::Accepted) {
+        // Si l'utilisateur est authentifié avec succès, ouvrir l'application principale
+        MainWindow w;
+        w.show();
+        return QApplication::exec();
+    }
+
+    // Si l'utilisateur clique sur Quitter ou ferme la fenêtre de login, fermer proprement l'application
+    return 0;
 }

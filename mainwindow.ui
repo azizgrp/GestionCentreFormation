@@ -6,23 +6,1124 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>800</width>
-    <height>600</height>
+    <width>1080</width>
+    <height>760</height>
    </rect>
   </property>
   <property name="windowTitle">
-   <string>MainWindow</string>
+   <string>Gestion Centre de Formation - Suite Professionnelle Enterprise (Oracle DB)</string>
   </property>
-  <widget class="QWidget" name="centralwidget"/>
-  <widget class="QMenuBar" name="menubar">
-   <property name="geometry">
-    <rect>
-     <x>0</x>
-     <y>0</y>
-     <width>800</width>
-     <height>26</height>
-    </rect>
-   </property>
+  <property name="styleSheet">
+   <string notr="true">
+    QMainWindow {
+        background-color: #181825;
+        color: #cdd6f4;
+    }
+    QWidget {
+        font-family: 'Segoe UI', Arial, sans-serif;
+    }
+    /* Dashboard Cards */
+    QFrame#cardFormateurs, QFrame#cardFormateursActifs, QFrame#cardCours, QFrame#cardValeur {
+        background-color: #1e1e2e;
+        border: 1px solid #313244;
+        border-radius: 10px;
+        padding: 10px;
+    }
+    QLabel.kpiTitle {
+        color: #a6adc8;
+        font-size: 11px;
+        font-weight: bold;
+        text-transform: uppercase;
+    }
+    QLabel.kpiVal {
+        color: #00b894;
+        font-size: 18px;
+        font-weight: bold;
+    }
+    /* Tabs */
+    QTabWidget::pane {
+        border: 1px solid #313244;
+        background-color: #1e1e2e;
+        border-radius: 8px;
+    }
+    QTabBar::tab {
+        background: #181825;
+        color: #a6adc8;
+        padding: 10px 22px;
+        margin-right: 4px;
+        border-top-left-radius: 6px;
+        border-top-right-radius: 6px;
+        font-weight: bold;
+        font-size: 13px;
+    }
+    QTabBar::tab:selected {
+        background: #00b894;
+        color: #11111b;
+    }
+    QGroupBox {
+        font-weight: bold;
+        border: 1px solid #313244;
+        border-radius: 8px;
+        margin-top: 14px;
+        padding-top: 14px;
+        background-color: #181825;
+        color: #cdd6f4;
+    }
+    QGroupBox::title {
+        subcontrol-origin: margin;
+        left: 12px;
+        padding: 0 6px;
+        color: #00b894;
+    }
+    QPushButton {
+        background-color: #00b894;
+        color: #11111b;
+        border: none;
+        border-radius: 6px;
+        padding: 8px 18px;
+        font-weight: bold;
+        font-size: 12px;
+    }
+    QPushButton:hover {
+        background-color: #55efc4;
+    }
+    QPushButton:pressed {
+        background-color: #00897b;
+    }
+    QPushButton#btnSupprimerFormateur, QPushButton#btnSupprimerCours {
+        background-color: #ff7675;
+        color: #ffffff;
+    }
+    QPushButton#btnSupprimerFormateur:hover, QPushButton#btnSupprimerCours:hover {
+        background-color: #d63031;
+    }
+    QPushButton#btnModifierFormateur, QPushButton#btnModifierCours {
+        background-color: #0984e3;
+        color: #ffffff;
+    }
+    QPushButton#btnModifierFormateur:hover, QPushButton#btnModifierCours:hover {
+        background-color: #74b9ff;
+    }
+    QPushButton#btnAfficherFormateur, QPushButton#btnAfficherCours {
+        background-color: #6c5ce7;
+        color: #ffffff;
+    }
+    QPushButton#btnExportCSVFormateur, QPushButton#btnExportCSVCours {
+        background-color: #fdcb6e;
+        color: #2d3436;
+    }
+    QLineEdit, QComboBox, QSpinBox, QDoubleSpinBox, QTextEdit {
+        border: 1px solid #45475a;
+        border-radius: 6px;
+        padding: 7px;
+        background-color: #11111b;
+        color: #cdd6f4;
+        selection-background-color: #00b894;
+    }
+    QLineEdit:focus, QComboBox:focus, QSpinBox:focus, QDoubleSpinBox:focus, QTextEdit:focus {
+        border: 2px solid #00b894;
+    }
+    /* Style du menu déroulant QComboBox */
+    QComboBox QAbstractItemView {
+        background-color: #1e1e2e;
+        color: #cdd6f4;
+        selection-background-color: #00b894;
+        selection-color: #11111b;
+        border: 1px solid #313244;
+        border-radius: 6px;
+        padding: 4px;
+        outline: none;
+    }
+    QComboBox QAbstractItemView::item {
+        padding: 8px 12px;
+        min-height: 24px;
+        color: #cdd6f4;
+        background-color: #1e1e2e;
+    }
+    QComboBox QAbstractItemView::item:hover {
+        background-color: #313244;
+        color: #00b894;
+    }
+    QComboBox QAbstractItemView::item:selected {
+        background-color: #00b894;
+        color: #11111b;
+        font-weight: bold;
+    }
+    QLabel {
+        color: #cdd6f4;
+    }
+    QHeaderView::section {
+        background-color: #181825;
+        color: #00b894;
+        font-weight: bold;
+        padding: 8px;
+        border: none;
+        border-bottom: 2px solid #313244;
+    }
+    QTableView {
+        background-color: #11111b;
+        color: #cdd6f4;
+        gridline-color: #313244;
+        selection-background-color: #00b894;
+        selection-color: #11111b;
+        border: 1px solid #313244;
+        border-radius: 6px;
+    }
+    QStatusBar {
+        background-color: #11111b;
+        color: #a6adc8;
+        font-weight: bold;
+    }
+   </string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QVBoxLayout" name="verticalLayoutMain">
+    <property name="spacing">
+     <number>12</number>
+    </property>
+    <property name="leftMargin">
+     <number>16</number>
+    </property>
+    <property name="topMargin">
+     <number>16</number>
+    </property>
+    <property name="rightMargin">
+     <number>16</number>
+    </property>
+    <property name="bottomMargin">
+     <number>16</number>
+    </property>
+
+    <!-- BARRE SUPERIEURE DASHBOARD KPI CARDS -->
+    <item>
+     <layout class="QHBoxLayout" name="horizontalLayoutKpi">
+      <item>
+       <widget class="QFrame" name="cardFormateurs">
+        <layout class="QVBoxLayout" name="v1">
+         <item>
+          <widget class="QLabel" name="lblKpiTitle1">
+           <property name="class" stdset="0"><string>kpiTitle</string></property>
+           <property name="text"><string>👨‍🏫 Total Formateurs</string></property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLabel" name="lblKpiFormateurs">
+           <property name="class" stdset="0"><string>kpiVal</string></property>
+           <property name="text"><string>0 Formateurs</string></property>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </item>
+      <item>
+       <widget class="QFrame" name="cardFormateursActifs">
+        <layout class="QVBoxLayout" name="v2">
+         <item>
+          <widget class="QLabel" name="lblKpiTitle2">
+           <property name="class" stdset="0"><string>kpiTitle</string></property>
+           <property name="text"><string>⚡ Formateurs Actifs</string></property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLabel" name="lblKpiFormateursActifs">
+           <property name="class" stdset="0"><string>kpiVal</string></property>
+           <property name="text"><string>0 Actifs</string></property>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </item>
+      <item>
+       <widget class="QFrame" name="cardCours">
+        <layout class="QVBoxLayout" name="v3">
+         <item>
+          <widget class="QLabel" name="lblKpiTitle3">
+           <property name="class" stdset="0"><string>kpiTitle</string></property>
+           <property name="text"><string>📚 Total Cours</string></property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLabel" name="lblKpiCours">
+           <property name="class" stdset="0"><string>kpiVal</string></property>
+           <property name="text"><string>0 Cours</string></property>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </item>
+      <item>
+       <widget class="QFrame" name="cardValeur">
+        <layout class="QVBoxLayout" name="v4">
+         <item>
+          <widget class="QLabel" name="lblKpiTitle4">
+           <property name="class" stdset="0"><string>kpiTitle</string></property>
+           <property name="text"><string>💳 Catalogue Offre</string></property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLabel" name="lblKpiValeur">
+           <property name="class" stdset="0"><string>kpiVal</string></property>
+           <property name="text"><string>0.00 TND</string></property>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </item>
+     </layout>
+    </item>
+
+    <item>
+     <widget class="QTabWidget" name="tabWidgetMain">
+      <property name="currentIndex">
+       <number>0</number>
+      </property>
+
+      <!-- ONGLET 1 : FORMATEURS -->
+      <widget class="QWidget" name="tabFormateurs">
+       <attribute name="title">
+        <string>👨‍🏫 Formateurs</string>
+       </attribute>
+       <layout class="QVBoxLayout" name="verticalLayoutFormateurTab">
+        <item>
+         <widget class="QTabWidget" name="tabWidgetFormateur">
+          <property name="currentIndex">
+           <number>1</number>
+          </property>
+
+          <!-- Sous-onglet 1 : Nouveau Formateur -->
+          <widget class="QWidget" name="tabNouveauFormateur">
+           <attribute name="title">
+            <string>➕ Nouveau Formateur</string>
+           </attribute>
+           <layout class="QVBoxLayout" name="verticalLayoutNouveauFormateur">
+            <item>
+             <widget class="QGroupBox" name="groupBoxFormateur">
+              <property name="title">
+               <string>Formulaire de Saisie d'un Nouveau Formateur</string>
+              </property>
+              <layout class="QGridLayout" name="gridLayoutFormateur">
+               <item row="0" column="0">
+                <widget class="QLabel" name="lblCin">
+                 <property name="text">
+                  <string>CIN (8 chiffres)</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="0" column="1">
+                <widget class="QLineEdit" name="txtCinFormateur"/>
+               </item>
+               <item row="0" column="2">
+                <widget class="QLabel" name="lblNom">
+                 <property name="text">
+                  <string>Nom</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="0" column="3">
+                <widget class="QLineEdit" name="txtNomFormateur"/>
+               </item>
+               <item row="1" column="0">
+                <widget class="QLabel" name="lblPrenom">
+                 <property name="text">
+                  <string>Prénom</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="1" column="1">
+                <widget class="QLineEdit" name="txtPrenomFormateur"/>
+               </item>
+               <item row="1" column="2">
+                <widget class="QLabel" name="lblEmail">
+                 <property name="text">
+                  <string>Email</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="1" column="3">
+                <widget class="QLineEdit" name="txtEmailFormateur"/>
+               </item>
+               <item row="2" column="0">
+                <widget class="QLabel" name="lblTel">
+                 <property name="text">
+                  <string>Téléphone</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="2" column="1">
+                <widget class="QLineEdit" name="txtTelFormateur"/>
+               </item>
+               <item row="2" column="2">
+                <widget class="QLabel" name="lblSpec">
+                 <property name="text">
+                  <string>Spécialité</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="2" column="3">
+                <widget class="QLineEdit" name="txtSpecialiteFormateur"/>
+               </item>
+               <item row="3" column="0">
+                <widget class="QLabel" name="lblStatutFormateur">
+                 <property name="text">
+                  <string>Statut</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="3" column="1">
+                <widget class="QComboBox" name="comboStatutFormateur">
+                 <item>
+                  <property name="text">
+                   <string>ACTIF</string>
+                  </property>
+                 </item>
+                 <item>
+                  <property name="text">
+                   <string>EN_CONGE</string>
+                  </property>
+                 </item>
+                 <item>
+                  <property name="text">
+                   <string>VACATAIRE</string>
+                  </property>
+                 </item>
+                 <item>
+                  <property name="text">
+                   <string>INACTIF</string>
+                  </property>
+                 </item>
+                </widget>
+               </item>
+              </layout>
+             </widget>
+            </item>
+            <item>
+             <layout class="QHBoxLayout" name="horizontalLayoutBtnsAjoutFormateur">
+              <item>
+               <widget class="QPushButton" name="btnAjouterFormateur">
+                <property name="text">
+                 <string>➕ Enregistrer le Nouveau Formateur</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QPushButton" name="btnViderFormateur">
+                <property name="text">
+                 <string>🧹 Vider les champs</string>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </item>
+            <item>
+             <spacer name="verticalSpacerFormateur">
+              <property name="orientation">
+               <enum>Qt::Vertical</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>20</width>
+                <height>200</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+           </layout>
+          </widget>
+
+          <!-- Sous-onglet 2 : Liste des Formateurs (avec Recherche, Tri, Modification & Suppression) -->
+          <widget class="QWidget" name="tabListeFormateurs">
+           <attribute name="title">
+            <string>📋 Liste des Formateurs</string>
+           </attribute>
+           <layout class="QVBoxLayout" name="verticalLayoutListeFormateurs">
+            <item>
+             <layout class="QHBoxLayout" name="horizontalLayoutSearchFormateur">
+              <item>
+               <widget class="QLabel" name="lblSearchFormateur">
+                <property name="text">
+                 <string>Recherche :</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QLineEdit" name="txtRechercheFormateur">
+                <property name="placeholderText">
+                 <string>Tapez un nom, prénom, téléphone ou email...</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QComboBox" name="comboSearchCritereFormateur">
+                <item>
+                 <property name="text">
+                  <string>Tous</string>
+                 </property>
+                </item>
+                <item>
+                 <property name="text">
+                  <string>Nom</string>
+                 </property>
+                </item>
+                <item>
+                 <property name="text">
+                  <string>Prénom</string>
+                 </property>
+                </item>
+                <item>
+                 <property name="text">
+                  <string>Téléphone</string>
+                 </property>
+                </item>
+               </widget>
+              </item>
+              <item>
+               <widget class="QLabel" name="lblTriFormateur">
+                <property name="text">
+                 <string>Trier par :</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QComboBox" name="comboSortFormateur">
+                <item>
+                 <property name="text">
+                  <string>Nom</string>
+                 </property>
+                </item>
+                <item>
+                 <property name="text">
+                  <string>Prénom</string>
+                 </property>
+                </item>
+                <item>
+                 <property name="text">
+                  <string>Spécialité</string>
+                 </property>
+                </item>
+                <item>
+                 <property name="text">
+                  <string>Statut</string>
+                 </property>
+                </item>
+               </widget>
+              </item>
+              <item>
+               <widget class="QComboBox" name="comboOrderFormateur">
+                <item>
+                 <property name="text">
+                  <string>Ascendant</string>
+                 </property>
+                </item>
+                <item>
+                 <property name="text">
+                  <string>Descendant</string>
+                 </property>
+                </item>
+               </widget>
+              </item>
+              <item>
+               <widget class="QPushButton" name="btnTriFormateur">
+                <property name="text">
+                 <string>Trier</string>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </item>
+            <item>
+             <widget class="QTableView" name="tableFormateurs">
+              <property name="selectionBehavior">
+               <enum>QAbstractItemView::SelectRows</enum>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <layout class="QHBoxLayout" name="horizontalLayoutBtnsActionFormateur">
+              <item>
+               <widget class="QPushButton" name="btnModifierFormateur">
+                <property name="text">
+                 <string>✏️ Modifier le Formateur Sélectionné</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QPushButton" name="btnSupprimerFormateur">
+                <property name="text">
+                 <string>🗑️ Supprimer le Formateur Sélectionné</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QPushButton" name="btnAfficherFormateur">
+                <property name="text">
+                 <string>🔄 Actualiser la Liste</string>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </item>
+           </layout>
+          </widget>
+
+          <!-- Sub-tab Graphiques & Statistiques Formateurs -->
+          <widget class="QWidget" name="tabFormateurStats">
+           <attribute name="title">
+            <string>📊 Graphiques &amp; Statistiques</string>
+           </attribute>
+           <layout class="QVBoxLayout" name="verticalLayoutStatsFormateur">
+            <item>
+             <widget class="QGroupBox" name="groupBoxStatsFormateur">
+              <property name="title">
+               <string>Répartition Visuelle des Formateurs (Mis à jour automatiquement)</string>
+              </property>
+              <layout class="QVBoxLayout" name="verticalLayoutStatsContentFormateur">
+               <item>
+                <layout class="QHBoxLayout" name="horizontalLayoutStatsBtnsFormateur">
+                 <item>
+                  <widget class="QPushButton" name="btnStatsFormateur">
+                   <property name="text">
+                    <string>🔄 Rafraîchir Graphique</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item>
+                  <widget class="QPushButton" name="btnExportPDFFormateur">
+                   <property name="text">
+                    <string>📄 Exporter PDF</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item>
+                  <widget class="QPushButton" name="btnExportCSVFormateur">
+                   <property name="text">
+                    <string>📊 Exporter CSV (Excel)</string>
+                   </property>
+                  </widget>
+                 </item>
+                </layout>
+               </item>
+               <item>
+                <widget class="QTextEdit" name="txtStatsFormateur">
+                 <property name="readOnly">
+                  <bool>true</bool>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+
+          <!-- Sub-tab Badge & Emails Formateurs -->
+          <widget class="QWidget" name="tabFormateurMetiers">
+           <attribute name="title">
+            <string>🪪 Badge &amp; Emails</string>
+           </attribute>
+           <layout class="QVBoxLayout" name="verticalLayoutMetiersFormateur">
+            <item>
+             <widget class="QGroupBox" name="groupBoxBadge">
+              <property name="title">
+               <string>Génération de Badge / Carte Professionnelle HD Formateur</string>
+              </property>
+              <layout class="QHBoxLayout" name="horizontalLayoutBadge">
+               <item>
+                <widget class="QLabel" name="lblBadgeInfo">
+                 <property name="text">
+                  <string>Sélectionnez un formateur dans la Liste des Formateurs puis cliquez ci-contre :</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QPushButton" name="btnGenererBadge">
+                 <property name="text">
+                  <string>🪪 Générer Badge PDF HD</string>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </widget>
+            </item>
+            <item>
+             <widget class="QGroupBox" name="groupBoxEmail">
+              <property name="title">
+               <string>Simulation d'envoi d'Email de Notification Officielle</string>
+              </property>
+              <layout class="QGridLayout" name="gridLayoutEmail">
+               <item row="0" column="0">
+                <widget class="QLabel" name="lblDestinataire">
+                 <property name="text">
+                  <string>Destinataire (Email)</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="0" column="1">
+                <widget class="QLineEdit" name="txtEmailDestinataire"/>
+               </item>
+               <item row="1" column="0">
+                <widget class="QLabel" name="lblSujet">
+                 <property name="text">
+                  <string>Objet</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="1" column="1">
+                <widget class="QLineEdit" name="txtEmailSujet"/>
+               </item>
+               <item row="2" column="0">
+                <widget class="QLabel" name="lblMessage">
+                 <property name="text">
+                  <string>Corps du Message</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="2" column="1">
+                <widget class="QTextEdit" name="txtEmailMessage"/>
+               </item>
+               <item row="3" column="1">
+                <widget class="QPushButton" name="btnEnvoyerEmail">
+                 <property name="text">
+                  <string>📧 Simuler l'Envoi SMTP</string>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+
+      <!-- ONGLET 2 : COURS -->
+      <widget class="QWidget" name="tabCours">
+       <attribute name="title">
+        <string>📚 Cours</string>
+       </attribute>
+       <layout class="QVBoxLayout" name="verticalLayoutCoursTab">
+        <item>
+         <widget class="QTabWidget" name="tabWidgetCours">
+          <property name="currentIndex">
+           <number>1</number>
+          </property>
+
+          <!-- Sous-onglet 1 : Nouveau Cours -->
+          <widget class="QWidget" name="tabNouveauCours">
+           <attribute name="title">
+            <string>➕ Nouveau Cours</string>
+           </attribute>
+           <layout class="QVBoxLayout" name="verticalLayoutNouveauCours">
+            <item>
+             <widget class="QGroupBox" name="groupBoxCours">
+              <property name="title">
+               <string>Formulaire de Saisie d'un Nouveau Cours</string>
+              </property>
+              <layout class="QGridLayout" name="gridLayoutCours">
+               <item row="0" column="0">
+                <widget class="QLabel" name="lblCodeCours">
+                 <property name="text">
+                  <string>Code Cours</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="0" column="1">
+                <widget class="QLineEdit" name="txtCodeCours"/>
+               </item>
+               <item row="0" column="2">
+                <widget class="QLabel" name="lblIntituleCours">
+                 <property name="text">
+                  <string>Intitulé du Cours</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="0" column="3">
+                <widget class="QLineEdit" name="txtIntituleCours"/>
+               </item>
+               <item row="1" column="0">
+                <widget class="QLabel" name="lblDomaineCours">
+                 <property name="text">
+                  <string>Domaine</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="1" column="1">
+                <widget class="QLineEdit" name="txtDomaineCours"/>
+               </item>
+               <item row="1" column="2">
+                <widget class="QLabel" name="lblDureeCours">
+                 <property name="text">
+                  <string>Durée (Heures)</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="1" column="3">
+                <widget class="QSpinBox" name="spinDureeCours">
+                 <property name="maximum">
+                  <number>1000</number>
+                 </property>
+                 <property name="value">
+                  <number>30</number>
+                 </property>
+                </widget>
+               </item>
+               <item row="2" column="0">
+                <widget class="QLabel" name="lblPrixCours">
+                 <property name="text">
+                  <string>Prix (TND)</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="2" column="1">
+                <widget class="QDoubleSpinBox" name="doubleSpinPrixCours">
+                 <property name="maximum">
+                  <double>100000.000000000000000</double>
+                 </property>
+                 <property name="value">
+                  <double>450.000000000000000</double>
+                 </property>
+                </widget>
+               </item>
+               <item row="2" column="2">
+                <widget class="QLabel" name="lblStatutCours">
+                 <property name="text">
+                  <string>Statut</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="2" column="3">
+                <widget class="QComboBox" name="comboStatutCours">
+                 <item>
+                  <property name="text">
+                   <string>PLANIFIE</string>
+                  </property>
+                 </item>
+                 <item>
+                  <property name="text">
+                   <string>EN_COURS</string>
+                  </property>
+                 </item>
+                 <item>
+                  <property name="text">
+                   <string>CLOTURE</string>
+                  </property>
+                 </item>
+                </widget>
+               </item>
+              </layout>
+             </widget>
+            </item>
+            <item>
+             <layout class="QHBoxLayout" name="horizontalLayoutBtnsAjoutCours">
+              <item>
+               <widget class="QPushButton" name="btnAjouterCours">
+                <property name="text">
+                 <string>➕ Enregistrer le Nouveau Cours</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QPushButton" name="btnViderCours">
+                <property name="text">
+                 <string>🧹 Vider les champs</string>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </item>
+            <item>
+             <spacer name="verticalSpacerCours">
+              <property name="orientation">
+               <enum>Qt::Vertical</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>20</width>
+                <height>200</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+           </layout>
+          </widget>
+
+          <!-- Sous-onglet 2 : Liste des Cours -->
+          <widget class="QWidget" name="tabListeCours">
+           <attribute name="title">
+            <string>📋 Liste des Cours</string>
+           </attribute>
+           <layout class="QVBoxLayout" name="verticalLayoutListeCours">
+            <item>
+             <layout class="QHBoxLayout" name="horizontalLayoutSearchCours">
+              <item>
+               <widget class="QLabel" name="lblSearchCours">
+                <property name="text">
+                 <string>Recherche :</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QLineEdit" name="txtRechercheCours">
+                <property name="placeholderText">
+                 <string>Rechercher par code, intitulé ou domaine...</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QComboBox" name="comboSearchCritereCours">
+                <item>
+                 <property name="text">
+                  <string>Tous</string>
+                 </property>
+                </item>
+                <item>
+                 <property name="text">
+                  <string>Code</string>
+                 </property>
+                </item>
+                <item>
+                 <property name="text">
+                  <string>Intitulé</string>
+                 </property>
+                </item>
+                <item>
+                 <property name="text">
+                  <string>Domaine</string>
+                 </property>
+                </item>
+               </widget>
+              </item>
+              <item>
+               <widget class="QLabel" name="lblTriCours">
+                <property name="text">
+                 <string>Trier par :</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QComboBox" name="comboSortCours">
+                <item>
+                 <property name="text">
+                  <string>Intitulé</string>
+                 </property>
+                </item>
+                <item>
+                 <property name="text">
+                  <string>Domaine</string>
+                 </property>
+                </item>
+                <item>
+                 <property name="text">
+                  <string>Prix</string>
+                 </property>
+                </item>
+                <item>
+                 <property name="text">
+                  <string>Durée</string>
+                 </property>
+                </item>
+               </widget>
+              </item>
+              <item>
+               <widget class="QComboBox" name="comboOrderCours">
+                <item>
+                 <property name="text">
+                  <string>Ascendant</string>
+                 </property>
+                </item>
+                <item>
+                 <property name="text">
+                  <string>Descendant</string>
+                 </property>
+                </item>
+               </widget>
+              </item>
+              <item>
+               <widget class="QPushButton" name="btnTriCours">
+                <property name="text">
+                 <string>Trier</string>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </item>
+            <item>
+             <widget class="QTableView" name="tableCours">
+              <property name="selectionBehavior">
+               <enum>QAbstractItemView::SelectRows</enum>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <layout class="QHBoxLayout" name="horizontalLayoutBtnsActionCours">
+              <item>
+               <widget class="QPushButton" name="btnModifierCours">
+                <property name="text">
+                 <string>✏️ Modifier le Cours Sélectionné</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QPushButton" name="btnSupprimerCours">
+                <property name="text">
+                 <string>🗑️ Supprimer le Cours Sélectionné</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QPushButton" name="btnAfficherCours">
+                <property name="text">
+                 <string>🔄 Actualiser la Liste</string>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </item>
+           </layout>
+          </widget>
+
+          <!-- Sub-tab Graphiques & Statistiques Cours -->
+          <widget class="QWidget" name="tabCoursStats">
+           <attribute name="title">
+            <string>📊 Graphiques &amp; Statistiques</string>
+           </attribute>
+           <layout class="QVBoxLayout" name="verticalLayoutStatsCours">
+            <item>
+             <widget class="QGroupBox" name="groupBoxStatsCours">
+              <property name="title">
+               <string>Répartition Visuelle des Cours (Mis à jour automatiquement)</string>
+              </property>
+              <layout class="QVBoxLayout" name="verticalLayoutStatsContentCours">
+               <item>
+                <layout class="QHBoxLayout" name="horizontalLayoutStatsBtnsCours">
+                 <item>
+                  <widget class="QPushButton" name="btnStatsCours">
+                   <property name="text">
+                    <string>🔄 Rafraîchir Graphique</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item>
+                  <widget class="QPushButton" name="btnExportPDFCours">
+                   <property name="text">
+                    <string>📄 Exporter PDF</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item>
+                  <widget class="QPushButton" name="btnExportCSVCours">
+                   <property name="text">
+                    <string>📊 Exporter CSV (Excel)</string>
+                   </property>
+                  </widget>
+                 </item>
+                </layout>
+               </item>
+               <item>
+                <widget class="QTextEdit" name="txtStatsCours">
+                 <property name="readOnly">
+                  <bool>true</bool>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+
+          <!-- Sub-tab Certificats & Emails Cours -->
+          <widget class="QWidget" name="tabCoursMetiers">
+           <attribute name="title">
+            <string>📜 Certificat &amp; Emails</string>
+           </attribute>
+           <layout class="QVBoxLayout" name="verticalLayoutMetiersCours">
+            <item>
+             <widget class="QGroupBox" name="groupBoxCertificat">
+              <property name="title">
+               <string>Génération d'Attestation de Réussite / Certificat Orné HD</string>
+              </property>
+              <layout class="QGridLayout" name="gridLayoutCertificat">
+               <item row="0" column="0">
+                <widget class="QLabel" name="lblNomEtudiantCertificat">
+                 <property name="text">
+                  <string>Nom de l'Étudiant Bénéficiaire :</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="0" column="1">
+                <widget class="QLineEdit" name="txtNomEtudiantCertificat">
+                 <property name="placeholderText">
+                  <string>Entrez le nom complet de l'étudiant...</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="0" column="2">
+                <widget class="QPushButton" name="btnGenererCertificat">
+                 <property name="text">
+                  <string>📜 Générer Certificat PDF HD</string>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </widget>
+            </item>
+            <item>
+             <widget class="QGroupBox" name="groupBoxEmailCours">
+              <property name="title">
+               <string>Simulation d'envoi d'Email de Confirmation d'Inscription au Cours</string>
+              </property>
+              <layout class="QGridLayout" name="gridLayoutEmailCours">
+               <item row="0" column="0">
+                <widget class="QLabel" name="lblDestinataireCours">
+                 <property name="text">
+                  <string>Destinataire (Email)</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="0" column="1">
+                <widget class="QLineEdit" name="txtEmailDestinataireCours"/>
+               </item>
+               <item row="1" column="0">
+                <widget class="QLabel" name="lblSujetCours">
+                 <property name="text">
+                  <string>Objet de l'email</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="1" column="1">
+                <widget class="QLineEdit" name="txtEmailSujetCours"/>
+               </item>
+               <item row="2" column="0">
+                <widget class="QLabel" name="lblMessageCours">
+                 <property name="text">
+                  <string>Corps du Message</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="2" column="1">
+                <widget class="QTextEdit" name="txtEmailMessageCours"/>
+               </item>
+               <item row="3" column="1">
+                <widget class="QPushButton" name="btnEnvoyerEmailCours">
+                 <property name="text">
+                  <string>📧 Simuler l'Envoi SMTP</string>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+     </widget>
+    </item>
+   </layout>
   </widget>
   <widget class="QStatusBar" name="statusbar"/>
  </widget>
