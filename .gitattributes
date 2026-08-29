@@ -1,0 +1,5 @@
+# Masquer les fichiers de configuration pour que GitHub affiche 100% C++
+CMakeLists.txt linguist-detectable=false
+*.ui linguist-detectable=false
+*.ts linguist-detectable=false
+*.md linguist-documentation=true
